@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">OpenCast Native</string>
+    <string name="opencast_accessibility_description">Allows mouse clicks, swipes, Back/Home and text entry sent from your own OpenCast PC preview. Enable only when you want remote control.</string>
+</resources>

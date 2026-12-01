@@ -8,6 +8,7 @@ import android.content.Intent
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -78,6 +79,30 @@ class MainActivity : Activity() {
         }
         page.addView(qualitySpinner, matchWrapWithTop(8))
 
+        val controlInfo = TextView(this).apply {
+            text = "MOUSE CONTROL: Enable OpenCast Native Input in Android Accessibility settings. PC preview clicks become phone taps; drags become swipes. Back/Home and text entry are supported where Android exposes an accessible input field."
+            textSize = 13f
+            setTextColor(Color.rgb(180, 195, 216))
+            setPadding(0, 18, 0, 6)
+        }
+        page.addView(controlInfo, matchWrap())
+
+        val controlButton = Button(this).apply {
+            text = "ENABLE MOUSE & TOUCH CONTROL"
+            isAllCaps = false
+            textSize = 14f
+            setOnClickListener {
+                val ip = pcIpInput.text.toString().trim()
+                if (!isValidIpv4(ip)) {
+                    updateStatus("Enter the Windows USB/RNDIS IPv4 address first.")
+                } else {
+                    getSharedPreferences("opencast", MODE_PRIVATE).edit().putString("pc_ip", ip).apply()
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+            }
+        }
+        page.addView(controlButton, matchWrapWithTop(8))
+
         val info = TextView(this).apply {
             text = "USB cable mode uses Android USB tethering as a private local network. No Wi-Fi, ADB, scrcpy, or subscription is used."
             textSize = 13f
@@ -113,7 +138,7 @@ class MainActivity : Activity() {
         page.addView(statusText, matchWrap())
 
         val steps = TextView(this).apply {
-            text = "PC setup\n1. Connect a data-capable USB cable.\n2. Enable Settings → Connections → Mobile Hotspot and Tethering → USB tethering.\n3. On Windows, run ipconfig and find the USB/RNDIS adapter IPv4.\n4. Enter that address above.\n5. Start screen mirroring and approve Android's screen-capture prompt.\n\nOBS: Capture the OpenCast Native receiver window."
+            text = "PC setup\n1. Connect a data-capable USB cable and enable USB tethering.\n2. Enter the Windows USB/RNDIS IPv4 address above.\n3. Enable OpenCast Native Input in Accessibility settings for mouse/touch control.\n4. Start mirroring and approve Android's screen-capture prompt.\n\nPC: Open the separate OpenCast Preview window in the Windows app. In OBS, use Window Capture and select OpenCast Preview | Android Screen."
             textSize = 12f
             setTextColor(Color.rgb(140, 157, 181))
             setPadding(0, 24, 0, 0)
@@ -149,6 +174,7 @@ class MainActivity : Activity() {
             updateStatus("Enter the Windows USB/RNDIS IPv4 address from ipconfig.")
             return
         }
+        getSharedPreferences("opencast", MODE_PRIVATE).edit().putString("pc_ip", ip).apply()
         val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         startActivityForResult(manager.createScreenCaptureIntent(), requestCapture)
     }

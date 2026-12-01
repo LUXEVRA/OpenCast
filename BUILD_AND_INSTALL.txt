@@ -1,0 +1,36 @@
+OPENCAST NATIVE 0.3 — QUICK UPDATE
+
+WHAT THIS UPGRADE CHANGES
+- Modern Windows control-center window.
+- Separate movable video window: "OpenCast Preview | Android Screen" (select this exact window in OBS > Window Capture).
+- Windows click-to-run EXE build (no console/terminal window).
+- Mouse left click = tap, drag = swipe, wheel = scroll, right click/Escape = Back, Home key = Android Home.
+- Typing and Backspace are forwarded to Android accessibility text fields.
+- Updated Android app adds the user-enabled OpenCast Native Input accessibility service.
+
+HOW TO BUILD BOTH FILES WITHOUT ANDROID STUDIO OR LOCAL PYTHON
+1. Extract this ZIP.
+2. Open your GitHub repository in a browser.
+3. Upload/replace the project files from this ZIP at the repository root. IMPORTANT: include the hidden .github folder and its workflow file.
+4. Commit the changes.
+5. Open GitHub Actions and run "Build OpenCast Windows EXE and Android APK".
+6. When both jobs succeed, download these artifacts from the workflow run:
+   - OpenCast-Windows-EXE (contains OpenCastNative.exe)
+   - OpenCast-Android-APK (contains app-debug.apk)
+7. Double-click OpenCastNative.exe on Windows. It opens without a terminal.
+8. Install app-debug.apk over the existing OpenCast Native app on the Samsung phone.
+
+FIRST CONTROL SETUP
+1. Start OpenCastNative.exe.
+2. Connect the Samsung phone by data USB cable and turn on USB tethering.
+3. On Windows use ipconfig and find the USB/RNDIS IPv4 address.
+4. Enter the PC address in the Android app.
+5. Tap ENABLE MOUSE & TOUCH CONTROL. In Android Accessibility settings enable OpenCast Native Input.
+6. Return to OpenCast, start mirroring, and approve Android screen-capture permission.
+7. Use the separate OpenCast Preview window. In OBS choose Window Capture > OpenCast Preview | Android Screen.
+
+IMPORTANT LIMITS
+- The GitHub Actions workflow produces the EXE and APK; this ZIP contains source and build workflow, not a precompiled Windows EXE.
+- Mouse/touch control uses Android Accessibility gestures and may not work in every game or secure screen.
+- Keyboard supports Back/Home/Enter and text entry in accessible input fields. General WASD/game-key injection is not included.
+- Zero latency and 24-hour stability cannot be guaranteed; test on the actual setup.

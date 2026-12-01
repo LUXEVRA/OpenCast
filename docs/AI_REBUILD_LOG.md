@@ -34,3 +34,11 @@ The project uses standard platform APIs and an established video-decoding librar
 - USB tethering and Android-to-Windows connection: not yet verified on the user's actual devices.
 - OBS capture: setup documented; must be tested on the user's Windows PC.
 - Audio forwarding, touch control, rotation changes and 24-hour soak testing: future work.
+
+## Version 0.3: separate preview and remote input
+
+- Replaced the single basic receiver layout with a desktop control center and a separate top-level `OpenCast Preview | Android Screen` video window for OBS Window Capture.
+- Added a second TCP control channel on port 27184. The video channel remains port 27183.
+- Added an Android AccessibilityService that the phone owner must explicitly enable. It accepts taps, swipes, scrolls, Back/Home, Enter and accessible text-entry commands from the PC preview.
+- Added a GitHub Actions workflow that builds a Windows one-file, no-console EXE on `windows-latest` and builds the updated Android debug APK in the cloud.
+- General gameplay keyboard injection is not included: an ordinary Android AccessibilityService cannot inject arbitrary system key events into every game. The project does not claim this.

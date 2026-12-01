@@ -11,8 +11,8 @@ android {
         applicationId = "com.opencast.phone"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2-native-alpha"
+        versionCode = 3
+        versionName = "0.3-control-preview"
     }
 
     buildTypes {
